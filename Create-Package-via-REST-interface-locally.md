@@ -4,6 +4,11 @@
 ```sh
 curl -X POST -F project="@<zip_file>" -F callback_url="<URL>" http://127.0.0.1:5099/api/v1/projects
 ```
+Argument callback_url is optional.
+Example: 
+```sh
+curl -X POST -F project="@misc/5gtango_ns_a10_nginx_zipped_project_example.zip" http://127.0.0.1:5099/api/v1/projects
+```
 Return will be the following:
 ```sh
 {"package_process_uuid": <uuid>,
@@ -33,4 +38,8 @@ This will return a list of all available packages:
 5. It also possible to download the package directly by appending the filename of the created package on to the projects endpoint:
 ```sh
 curl -X GET http://127.0.0.1:5099/api/v1/projects/<filename> --output <dest>
+```
+Example: 
+```sh
+curl -X GET http://127.0.0.1:5099/api/v1/projects/eu.5gtango.a10networks-nginx.0.1.tgo --output eu.5gtango.a10networks-nginx.0.1.tgo
 ```
